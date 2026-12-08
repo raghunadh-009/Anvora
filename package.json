@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "start": "json-server src/jsondata/appdata.json --host 0.0.0.0 --port 10000"
+    "start": "json-server src/jsondata/appdata.json --host 0.0.0.0 --port $PORT --static false"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
