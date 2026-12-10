@@ -16,7 +16,7 @@ const ViewMore = () =>{
   let bool = location.pathname.includes('/adminportal')
 
   let fetchOneCard = async () =>{
-    let OneProduct = await axios.get(`http://localhost:4000/products/${productId}`)
+    let OneProduct = await axios.get(`https://anvora-api-snnk.onrender.com/products/${productId}`)
     setSingleCard(OneProduct.data)
   }
   useEffect(() =>{
@@ -29,14 +29,14 @@ const ViewMore = () =>{
 
     setAdding(true)
     try {
-      let cartApi = await axios.get(`http://localhost:4000/cart`)
+      let cartApi = await axios.get(`https://anvora-api-snnk.onrender.com/cart`)
 
       let existingProduct = cartApi.data.find(
         elem => elem.id === singleCard.id
       )
       if (existingProduct){
         await axios.patch(
-          `http://localhost:4000/cart/${existingProduct.id}`,
+          `https://anvora-api-snnk.onrender.com/cart/${existingProduct.id}`,
           {
             quantity: existingProduct.quantity + 1
           }
@@ -50,7 +50,7 @@ const ViewMore = () =>{
           quantity: 1
         }
 
-        await axios.post(`http://localhost:4000/cart`, newProduct)
+        await axios.post(`https://anvora-api-snnk.onrender.com/cart`, newProduct)
 
         toast.success("Product Added to Cart")
       }
@@ -69,7 +69,7 @@ const ViewMore = () =>{
     let confirmDelete = window.confirm('Do you want to delete this Product')
 
     if (confirmDelete){
-      await axios.delete(`http://localhost:4000/products/${productId}`)
+      await axios.delete(`https://anvora-api-snnk.onrender.com/products/${productId}`)
       toast.info(`Product is Deleted`)
       navigate(`/adminportal/products`)
     }

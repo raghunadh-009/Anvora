@@ -11,7 +11,7 @@ const Products = () => {
   let [category, setCategory] = useState("all")
 
   let fetchApi = async () => {
-    let apidata = await axios.get('http://localhost:4000/products')
+    let apidata = await axios.get('https://anvora-api-snnk.onrender.com/products')
     setProducts(apidata.data)
   }
   useEffect(() => {

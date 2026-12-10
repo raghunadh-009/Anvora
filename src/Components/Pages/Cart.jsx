@@ -13,7 +13,7 @@ const Cart = () => {
 
     let fetchCartApi = async () =>{
         try{
-            let cartApi = await axios.get(`http://localhost:4000/cart`)
+            let cartApi = await axios.get(`https://anvora-api-snnk.onrender.com/cart`)
             setCart(cartApi.data)
         } catch (error){
             toast.error("Failed to Fetch Cart")
@@ -45,13 +45,13 @@ const Cart = () => {
 
             if (quantity === 0){
 
-                await axios.delete(`http://localhost:4000/cart/${id}`)
+                await axios.delete(`https://anvora-api-snnk.onrender.com/cart/${id}`)
 
                 toast.info("Product Removed from Cart")
 
             } else {
 
-                await axios.patch(`http://localhost:4000/cart/${id}`,{
+                await axios.patch(`https://anvora-api-snnk.onrender.com/cart/${id}`,{
                     quantity: quantity
                 })
             }

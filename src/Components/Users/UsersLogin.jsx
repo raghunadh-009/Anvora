@@ -11,7 +11,7 @@ const UsersLogin = () => {
     const [loading, setLoading] = useState(true)
     const fetchUsersApi = async () => {
         try {
-            let usersApi = await axios.get(`http://localhost:4000/users`)
+            let usersApi = await axios.get(`https://anvora-api-snnk.onrender.com/users`)
             setUsersData(usersApi.data);
         } catch (error) {
             toast.error(`Failed to Fetch ${error}`)

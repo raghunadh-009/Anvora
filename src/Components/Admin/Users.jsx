@@ -1,8 +1,9 @@
 
-import axios from 'axios'
+// import axios from 'axios'
+import api from '../../api'
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Slide, toast } from 'react-toastify'
+// import { Slide, toast } from 'react-toastify'
 import DeleteIcon from '@mui/icons-material/Delete';
 
 const Users = () => {
@@ -10,7 +11,8 @@ const Users = () => {
     const [users, setUsers] = useState([])
 
     let fetchUsersApi = async () => {
-        let usersApi = await axios.get(`http://localhost:4000/users`)
+        // let usersApi = await axios.get(`http://localhost:4000/users`)
+        let usersApi = await api.get('/users')
         setUsers(usersApi.data)
     }
     useEffect(() => {
@@ -21,7 +23,8 @@ const Users = () => {
         let bool = window.confirm(`Do you want to Delete ${fnm}'s Data`)
 
         if (bool) {
-            await axios.delete(`http://localhost:4000/users/${usersId}`)
+            // await axios.delete(`http://localhost:4000/users/${usersId}`)
+            await api.delete(`/users/${usersId}`)
             toast.success(`${fnm}'s Data Deleted Successfully`)
             setUsers(users.filter(elem => elem.id !== usersId))
         } else {

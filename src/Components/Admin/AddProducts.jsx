@@ -1,4 +1,5 @@
-import axios from 'axios'
+// import axios from 'axios'
+import api from '../api'
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
@@ -58,7 +59,8 @@ const AddProducts = () => {
 
             // console.log(newProduct);
 
-            await axios.post(`http://localhost:4000/products`, newProduct)
+            
+            await api.post('/products', newProduct)
 
             toast.success(`Product is added`)
 

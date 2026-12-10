@@ -1,4 +1,5 @@
-import axios from 'axios'
+
+import api from '../../api'
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
@@ -42,7 +43,7 @@ const AddUsers = () => {
 
         let {confirmpassword, ...userData} = formData
         try {
-            await axios.post(`http://localhost:4000/users`,userData)
+            await api.post('/users', userData)
 
             toast.success("User is Registered")
             navigate(`/adminportal/users`)
